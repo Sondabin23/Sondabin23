@@ -1,0 +1,55 @@
+name: Refresh project directory
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-directory.yml
+      - .github/scripts/refresh_directory.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-project-directory
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+
+      - name: Refresh public repository list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "/users/$GITHUB_REPOSITORY_OWNER/repos?type=owner&per_page=100" \
+            > "$RUNNER_TEMP/profile-repositories.json"
+          python3 .github/scripts/refresh_directory.py \
+            --owner "$GITHUB_REPOSITORY_OWNER" \
+            --repos "$RUNNER_TEMP/profile-repositories.json"
+
+      - name: Save profile changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet -- README.md; then
+            git add -- README.md
+            git commit -m "Refresh public project directory"
+          elif (( $(date +%s) - $(git log -1 --format=%ct) >= 45 * 24 * 60 * 60 )); then
+            # GitHub disables public schedules after 60 days without repository activity.
+            git commit --allow-empty -m "Keep project directory schedule active"
+          else
+            echo "The public project directory is already current."
+            exit 0
+          fi
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
