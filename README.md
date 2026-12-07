@@ -10,6 +10,11 @@
   </tr>
   <tr>
     <td valign="top"><code>&lt;DIR&gt;</code></td>
+    <td><a href="https://github.com/Sondabin23/engine-bench"><code>engine-bench</code></a><br><sub>공개 다이노 데이터 기반 4기통 엔진 비교 시뮬레이터</sub></td>
+    <td valign="top"><a href="https://github.com/Sondabin23/engine-bench">OPEN REPO</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><code>&lt;DIR&gt;</code></td>
     <td><a href="https://github.com/Sondabin23/kosis-labor-visualization"><code>kosis-labor-visualization</code></a><br><sub>KOSIS 월별 경제활동인구 통계를 연령대별로 비교하는 Python 시각화</sub></td>
     <td valign="top"><a href="https://github.com/Sondabin23/kosis-labor-visualization">OPEN REPO</a></td>
   </tr>
