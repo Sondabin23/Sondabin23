@@ -26,7 +26,4 @@
 <details>
 <summary>기타 저장소</summary>
 
-- [Capstone](https://github.com/Sondabin23/Capstone) · 기본 브랜치에 README만 있는 저장소
-- [project](https://github.com/Sondabin23/project) · 첫 커밋 전 빈 저장소
-
 </details>
